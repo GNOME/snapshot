@@ -35,8 +35,11 @@ mod imp {
             }
             self.action_row.set_subtitle(&contents);
 
-            let is_url = contents.starts_with("https://") || contents.starts_with("http://");
-            self.open_external_button.set_visible(is_url);
+            let launcher = gtk::UriLauncher::new(&contents);
+            let root = self.obj().root();
+            let window = root.and_downcast_ref::<crate::Window>().unwrap();
+            let can_launch = launcher.can_launch(Some(window));
+            self.open_external_button.set_visible(can_launch);
 
             self.contents.replace(Some(contents));
 
