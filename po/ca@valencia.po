@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: snapshot gnome-51\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/snapshot/-/issues\n"
-"POT-Creation-Date: 2026-10-31 11:43+0000\n"
-"PO-Revision-Date: 2026-11-30 14:49+0000\n"
+"POT-Creation-Date: 2026-09-14 15:21+0000\n"
+"PO-Revision-Date: 2026-12-04 17:45+0000\n"
 "Last-Translator: Xavi Ivars <xavi.ivars@gmail.com>\n"
 "Language-Team: Catalan (Valencian) <Catalan>\n"
 "Language: ca@valencia\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Minairó 1.16.0\n"
+"X-Generator: Minairó 1.17.0\n"
 
 #: data/org.gnome.Snapshot.desktop.in.in:2
 #: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:7
@@ -130,72 +130,72 @@ msgstr "Visualitzador de la galeria de la càmera"
 msgid "The GNOME Project"
 msgstr "El projecte GNOME"
 
-#: data/resources/ui/camera.ui:72 data/resources/ui/camera.ui:136
-#: data/resources/ui/camera.ui:542
+#: data/resources/ui/camera.ui:75 data/resources/ui/camera.ui:139
+#: data/resources/ui/camera.ui:545
 msgid "Main Menu"
 msgstr "Menú principal"
 
-#: data/resources/ui/camera.ui:81
+#: data/resources/ui/camera.ui:84
 msgid "No Camera Found"
 msgstr "No s'ha trobat cap càmera"
 
-#: data/resources/ui/camera.ui:82
+#: data/resources/ui/camera.ui:85
 msgid "Connect a camera device"
 msgstr "Connecta un dispositiu de càmera"
 
-#: data/resources/ui/camera.ui:124 data/resources/ui/camera.ui:564
+#: data/resources/ui/camera.ui:127 data/resources/ui/camera.ui:567
 msgid "Countdown"
 msgstr "Compte arrere"
 
-#: data/resources/ui/camera.ui:161
+#: data/resources/ui/camera.ui:164
 msgid "Picture Mode"
 msgstr "Mode imatge"
 
-#: data/resources/ui/camera.ui:167
+#: data/resources/ui/camera.ui:170
 msgid "Recording Mode"
 msgstr "Mode d'enregistrament"
 
-#: data/resources/ui/camera.ui:174
+#: data/resources/ui/camera.ui:177
 msgid "QR Code Scanning Mode"
 msgstr "Mode d'escaneig de codis QR"
 
-#: data/resources/ui/camera.ui:551
+#: data/resources/ui/camera.ui:554
 msgid "Missing Camera Permission"
 msgstr "Fa falta el permís per a la càmera"
 
-#: data/resources/ui/camera.ui:552
+#: data/resources/ui/camera.ui:555
 msgid "Allow camera usage in Settings"
 msgstr "Permet la utilització de la càmera als paràmetres"
 
 #. TRANSLATORS this indicates the countdown is disabled
-#: data/resources/ui/camera.ui:567
+#: data/resources/ui/camera.ui:570
 msgid "None"
 msgstr "Cap"
 
 #. TRANSLATORS this is time for a countdown in seconds
-#: data/resources/ui/camera.ui:572
+#: data/resources/ui/camera.ui:575
 msgid "3s"
 msgstr "3s"
 
 #. TRANSLATORS this is time for a countdown in seconds
-#: data/resources/ui/camera.ui:577
+#: data/resources/ui/camera.ui:580
 msgid "5s"
 msgstr "5s"
 
 #. TRANSLATORS this is time for a countdown in seconds
-#: data/resources/ui/camera.ui:582
+#: data/resources/ui/camera.ui:585
 msgid "10s"
 msgstr "10s"
 
-#: data/resources/ui/camera.ui:590
+#: data/resources/ui/camera.ui:593
 msgid "_Preferences"
 msgstr "_Preferències"
 
-#: data/resources/ui/camera.ui:594
+#: data/resources/ui/camera.ui:597
 msgid "_Keyboard Shortcuts"
 msgstr "_Dreceres de teclat"
 
-#: data/resources/ui/camera.ui:598
+#: data/resources/ui/camera.ui:601
 msgid "_About Camera"
 msgstr "_Quant a la Càmera"
 
@@ -265,7 +265,7 @@ msgid ""
 "cases, reboot the system and disable the option."
 msgstr ""
 "Alguns controladors gràfics poden fer que el sistema siga inestable o falle. "
-"En aquests casos, reinicieu el sistema i inhabiliteu l'opció."
+"En estos casos, reinicieu el sistema i inhabiliteu l'opció."
 
 #: data/resources/ui/preferences_window.ui:46
 msgid "_Hardware Video Encoding"
@@ -417,7 +417,7 @@ msgstr "_Copia el vídeo"
 msgid "_Delete"
 msgstr "_Suprimeix"
 
-#: src/widgets/camera.rs:648
+#: src/widgets/camera.rs:655
 msgid "Could not play camera stream"
 msgstr "No s'ha pogut reproduir el flux de la càmera"
 
