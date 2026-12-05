@@ -941,6 +941,16 @@ impl Viewfinder {
                     .build(),
             )
             .item(
+                ElementPropertiesMapItem::builder("v4l2h264enc")
+                    .field(
+                        "extra-controls",
+                        gst::Structure::builder("controls")
+                            .field("video_bitrate", (DEFAULT_BITRATE * 1024) as i32)
+                            .build(),
+                    )
+                    .build(),
+            )
+            .item(
                 ElementPropertiesMapItem::builder("vp8enc")
                     .field("target-bitrate", DEFAULT_BITRATE)
                     .build(),
@@ -1015,8 +1025,13 @@ impl Viewfinder {
                     .name("MP4 audio/video")
                     .description("Standard MP4/H264/MP3");
 
+                // Without a level, v4l2h264enc picks the lowest it offers, 1, which doesn't
+                // describe frames past QCIF. Asking for a profile too fails to negotiate with
+                // openh264enc in encodebin
                 let video_profile = gst_pbutils::EncodingVideoProfile::builder(
-                    &gst::Caps::builder("video/x-h264").build(),
+                    &gst::Caps::builder("video/x-h264")
+                        .field("level", "5.1")
+                        .build(),
                 )
                 .variable_framerate(true)
                 .element_properties(video_properties_map)
