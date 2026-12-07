@@ -15,7 +15,8 @@ use crate::code_detector::QrCodeDetector;
 /// Default bitrate
 ///
 /// This is the Gstreamer 1.26 default value for x264enc, chosen as reasonable compromise between
-/// quality and file size. Candidate for a preference.
+/// quality and file size. Candidate for a preference. Recordings with larger frames get more, see
+/// [`crate::utils::caps::recording_bitrate`].
 const DEFAULT_BITRATE: u32 = 2048;
 const PROVIDER_TIMEOUT: u64 = 2;
 
@@ -170,6 +171,8 @@ mod imp {
                 log::error!("Could not reconfigure camera element: {err}");
                 self.set_state(ViewfinderState::Error);
             }
+
+            obj.setup_recording();
 
             if obj.is_realized() && matches!(obj.state(), ViewfinderState::Ready) {
                 obj.start_stream();
@@ -906,11 +909,17 @@ impl Viewfinder {
         use gst_pbutils::encoding_profile::EncodingProfileBuilder;
         use gst_pbutils::{ElementProperties, ElementPropertiesMapItem};
 
+        let bitrate = self
+            .camera()
+            .and_then(|camera| crate::utils::caps::recording_bitrate(&camera.best_caps()))
+            .map_or(DEFAULT_BITRATE, |bitrate| bitrate.max(DEFAULT_BITRATE));
+        log::debug!("Recording at {bitrate} kbit/s");
+
         // Video encoder properties
         let video_properties_map = ElementProperties::builder_map()
             .item(
                 ElementPropertiesMapItem::builder("x264enc")
-                    .field("bitrate", DEFAULT_BITRATE)
+                    .field("bitrate", bitrate)
                     // tune "zerolatency": Suitable for live-sources like cameras. Crucial to avoid
                     //                     draining the buffer pool.
                     .field("tune", 4)
@@ -922,22 +931,22 @@ impl Viewfinder {
             )
             .item(
                 ElementPropertiesMapItem::builder("openh264enc")
-                    .field("bitrate", DEFAULT_BITRATE * 1024)
+                    .field("bitrate", bitrate * 1024)
                     .build(),
             )
             .item(
                 ElementPropertiesMapItem::builder("vah264lpenc")
-                    .field("bitrate", DEFAULT_BITRATE)
+                    .field("bitrate", bitrate)
                     .build(),
             )
             .item(
                 ElementPropertiesMapItem::builder("vah264enc")
-                    .field("bitrate", DEFAULT_BITRATE)
+                    .field("bitrate", bitrate)
                     .build(),
             )
             .item(
                 ElementPropertiesMapItem::builder("vulkanh264enc")
-                    .field("bitrate", DEFAULT_BITRATE)
+                    .field("bitrate", bitrate)
                     .build(),
             )
             .item(
@@ -945,24 +954,24 @@ impl Viewfinder {
                     .field(
                         "extra-controls",
                         gst::Structure::builder("controls")
-                            .field("video_bitrate", (DEFAULT_BITRATE * 1024) as i32)
+                            .field("video_bitrate", (bitrate * 1024) as i32)
                             .build(),
                     )
                     .build(),
             )
             .item(
                 ElementPropertiesMapItem::builder("vp8enc")
-                    .field("target-bitrate", DEFAULT_BITRATE)
+                    .field("target-bitrate", bitrate)
                     .build(),
             )
             .item(
                 ElementPropertiesMapItem::builder("vavp8lpenc")
-                    .field("bitrate", DEFAULT_BITRATE)
+                    .field("bitrate", bitrate)
                     .build(),
             )
             .item(
                 ElementPropertiesMapItem::builder("vavp8enc")
-                    .field("bitrate", DEFAULT_BITRATE)
+                    .field("bitrate", bitrate)
                     .build(),
             )
             .build();

@@ -154,6 +154,24 @@ pub(crate) mod caps {
         }
     }
 
+    /// Bitrate in kbit/s for recording the first structure of `caps`, scaled
+    /// with its frame size and rate.
+    pub(crate) fn recording_bitrate(caps: &gst::Caps) -> Option<u32> {
+        const BITS_PER_PIXEL: f64 = 0.1;
+
+        let structure = caps.structure(0)?;
+        let width = structure.get::<i32>("width").ok()?;
+        let height = structure.get::<i32>("height").ok()?;
+        let (numerator, denominator): (i32, i32) = framerate_from_structure(structure)?.into();
+        if numerator <= 0 || denominator <= 0 {
+            return None;
+        }
+
+        let fps = f64::from(numerator) / f64::from(denominator);
+        let bits = f64::from(width) * f64::from(height) * fps * BITS_PER_PIXEL;
+        Some((bits / 1024.0).round() as u32)
+    }
+
     // For each resolution and format we only keep the highest resolution.
     pub(crate) fn filter_caps(caps: gst::Caps) -> gst::Caps {
         let mut best_caps = gst::Caps::new_empty();
@@ -245,6 +263,36 @@ mod tests {
         for cap in not_infrared_caps {
             assert!(!caps::is_infrared(&cap));
         }
+    }
+
+    #[test]
+    fn test_recording_bitrate() {
+        gst::init().expect("Failed to initialize gst");
+
+        let caps = |width, height, framerate| {
+            gst_video::VideoCapsBuilder::new()
+                .width(width)
+                .height(height)
+                .framerate(framerate)
+                .build()
+        };
+
+        assert_eq!(
+            caps::recording_bitrate(&caps(1280, 720, gst::Fraction::new(30, 1))),
+            Some(2700)
+        );
+        assert_eq!(
+            caps::recording_bitrate(&caps(2320, 1748, gst::Fraction::new(30, 1))),
+            Some(11881)
+        );
+        assert_eq!(
+            caps::recording_bitrate(&caps(1920, 1080, gst::Fraction::new(0, 1))),
+            None
+        );
+        assert_eq!(
+            caps::recording_bitrate(&gst_video::VideoCapsBuilder::new().build()),
+            None
+        );
     }
 
     #[test]
