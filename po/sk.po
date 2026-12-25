@@ -2,13 +2,14 @@
 # Copyright (C) 2023 Snapshot's COPYRIGHT HOLDER
 # This file is distributed under the same license as the Snapshot package.
 # Dušan Kazik <prescott66@gmail.com>, 2023.
+# Peter Mráz, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Snapshot main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/snapshot/-/issues\n"
-"POT-Creation-Date: 2025-08-11 09:10+0000\n"
-"PO-Revision-Date: 2025-08-14 10:21+0200\n"
+"POT-Creation-Date: 2026-09-14 15:21+0000\n"
+"PO-Revision-Date: 2026-12-25 19:30+0100\n"
 "Last-Translator: Dušan Kazik <prescott66@gmail.com>\n"
 "Language-Team: Slovak <gnome-sk-list@gnome.org>\n"
 "Language: sk\n"
@@ -20,7 +21,7 @@ msgstr ""
 
 #: data/org.gnome.Snapshot.desktop.in.in:2
 #: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:7
-#: data/resources/ui/window.ui:4 data/resources/ui/window.ui:11 src/main.rs:24
+#: data/resources/ui/window.ui:4 data/resources/ui/window.ui:11 src/main.rs:26
 msgid "Camera"
 msgstr "Kamera"
 
@@ -78,7 +79,7 @@ msgstr "Povoliť hardvérové zaznamenávanie"
 
 #: data/org.gnome.Snapshot.gschema.xml.in:45
 msgid "Whether to record video using hardware encoding"
-msgstr "Či sa má zaznamenávať video pomocou hardvérového dekódovania"
+msgstr "Či sa má zaznamenávať video pomocou hardvérového kódovania"
 
 #: data/org.gnome.Snapshot.gschema.xml.in:49
 msgid "Countdown timer"
@@ -115,18 +116,19 @@ msgstr "ID predstavujúce naposledy použitú kameru"
 #: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:10
 msgid "Take pictures and videos on your computer, tablet, or phone."
 msgstr ""
-"Zachytávajte obrázky a videá do vášho počítača, tabletu alebo telefónu."
+"Zachytávajte obrázky a videá pomocou počítača, tabletu alebo telefónu."
 
 #: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:17
 msgid "Camera's main interface"
-msgstr "Hlavné rozhranie aplikácie Fotoaparát"
+msgstr "Hlavné rozhranie aplikácie Kamera"
 
 #: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:21
 msgid "Camera's gallery viewer"
-msgstr "Prehliadač galérie aplikácie Fotoaparát"
+msgstr "Prehliadač galérie aplikácie Kamera"
 
 #. developer_name tag deprecated with Appstream 1.0
-#: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:248
+#: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:264
+#: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:266
 msgid "The GNOME Project"
 msgstr "Projekt GNOME"
 
@@ -161,7 +163,7 @@ msgstr "Režim skenovania QR kódu"
 
 #: data/resources/ui/camera.ui:554
 msgid "Missing Camera Permission"
-msgstr "Chýbajuce povolenie na používanie kamery"
+msgstr "Chýbajúce povolenie na používanie kamery"
 
 #: data/resources/ui/camera.ui:555
 msgid "Allow camera usage in Settings"
@@ -197,7 +199,7 @@ msgstr "_Klávesové skratky"
 
 #: data/resources/ui/camera.ui:601
 msgid "_About Camera"
-msgstr "O aplikácii _Fotoaparát"
+msgstr "O aplikácii _Kamera"
 
 # tooltip
 #: data/resources/ui/camera_controls.ui:17
@@ -234,7 +236,7 @@ msgid "Previous Image"
 msgstr "Predchádzajúci obrázok"
 
 # tooltip
-#: data/resources/ui/gallery.ui:81 src/widgets/gallery.rs:139
+#: data/resources/ui/gallery.ui:81
 msgid "Open in Image Viewer"
 msgstr "Otvorí v prehliadači obrázkov"
 
@@ -269,12 +271,12 @@ msgid ""
 "Some graphic drivers may cause the system to be unstable or crash. In these "
 "cases, reboot the system and disable the option."
 msgstr ""
-"Niektoré grafické ovládače môžu spôsobiť nestabilitu alebo zlyhanie "
-"systému. V týchto prípadoch reštartujte počítač a zakážte túto voľbu."
+"Niektoré grafické ovládače môžu spôsobiť nestabilitu alebo zlyhanie systému. "
+"V týchto prípadoch reštartujte počítač a zakážte túto voľbu."
 
 #: data/resources/ui/preferences_window.ui:46
 msgid "_Hardware Video Encoding"
-msgstr "_Hardvérové dekódovanie videa"
+msgstr "_Hardvérové kódovanie videa"
 
 #: data/resources/ui/qr_bottom_sheet.ui:10
 msgid "Code Detected"
@@ -373,70 +375,70 @@ msgstr "Predchádzajúci"
 msgid "Gallery"
 msgstr "Galéria"
 
+#: src/application.rs:34
+msgid "Enable debug messages"
+msgstr "Povolí ladiace správy"
+
 #. TRANSLATORS This is the image format presented in the preferences
 #. window.
 #: src/enums.rs:27
 msgid "JPEG"
 msgstr "JPEG"
 
-#: src/application.rs:34
-msgid "Enable debug messages"
-msgstr "Povolí ladiace správy"
-
 #. TRANSLATORS Do NOT translate {date}. This will appear as, e.g. "Photo
 #. from 2023-05-21 11-05-59.12345" and it will be used as a file name.
-#: src/utils.rs:23
+#: src/utils.rs:22
+#, rust-format
 msgid "Photo from {date}"
 msgstr "Fotografia z dňa {date}"
 
 #. TRANSLATORS Do NOT translate {number}. This will appear as, e.g.
 #. "Photo 12345" and it will be used as a file name.
 #: src/utils.rs:28
+#, rust-format
 msgid "Photo {number}"
 msgstr "Fotografia č. {number}"
 
 #. TRANSLATORS Do NOT translate {date}. This will appear as, e.g.
 #. "Recording from 2023-05-21 11-05-59.12345" and it will be used as a
 #. file name.
-#: src/utils.rs:41
+#: src/utils.rs:42
+#, rust-format
 msgid "Recording from {date}"
 msgstr "Záznam z dňa {date}"
 
 #. TRANSLATORS Do NOT translate {number}. This will appear as, e.g.
 #. "Recording 12345" and it will be used as a file name.
-#: src/utils.rs:46
+#: src/utils.rs:48
+#, rust-format
 msgid "Recording {number}"
 msgstr "Záznam č. {number}"
 
-#: src/utils.rs:136
+#: src/utils.rs:139
 msgid "_Copy Picture"
 msgstr "_Kopírovať obrázok"
 
-#: src/utils.rs:138
+#: src/utils.rs:141
 msgid "_Copy Video"
 msgstr "_Kopírovať video"
 
-#: src/utils.rs:140
+#: src/utils.rs:143
 msgid "_Delete"
 msgstr "O_dstrániť"
 
-#: src/widgets/camera.rs:607
+#: src/widgets/camera.rs:655
 msgid "Could not play camera stream"
 msgstr "Nepodarilo sa prehrať prúd z kamery"
 
-#: src/widgets/gallery.rs:141
-msgid "Open in Video Player"
-msgstr "Otvorí v prehrávači videí"
-
-#: src/widgets/gallery.rs:419
+#: src/widgets/gallery.rs:420 src/widgets/qr_bottom_sheet.rs:104
 msgid "Copied to clipboard"
 msgstr "Skopírované do schránky"
 
-#: src/widgets/gallery.rs:460
+#: src/widgets/gallery.rs:461
 msgid "Picture deleted"
 msgstr "Obrázok bol odstránený"
 
-#: src/widgets/gallery.rs:462
+#: src/widgets/gallery.rs:463
 msgid "Video deleted"
 msgstr "Video bolo odstránené"
 
@@ -454,17 +456,20 @@ msgstr "Spustí zaznamenávanie"
 msgid "Stop Recording"
 msgstr "Zastaví zaznamenávanie"
 
-#: src/widgets/window.rs:107 src/widgets/window.rs:363
+#: src/widgets/window.rs:109
 msgid "Could not take picture"
 msgstr "Nepodarilo sa zachytiť obrázok"
 
-#: src/widgets/window.rs:111 src/widgets/window.rs:367
+#: src/widgets/window.rs:113
 msgid "Could not record video"
 msgstr "Nepodarilo sa zaznamenať video"
 
-#: src/widgets/window.rs:314
+#: src/widgets/window.rs:318
 msgid "translator-credits"
 msgstr "Dušan Kazik <prescott66@gmail.com>"
+
+#~ msgid "Open in Video Player"
+#~ msgstr "Otvorí v prehrávači videí"
 
 #~ msgid "Video format"
 #~ msgstr "Formát videa"
