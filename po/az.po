@@ -7,25 +7,21 @@ msgid ""
 msgstr ""
 "Project-Id-Version: snapshot\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/snapshot/-/issues\n"
-"POT-Creation-Date: 2026-10-31 11:43+0000\n"
-"PO-Revision-Date: 2026-11-07 20:49+0400\n"
-"Last-Translator: Ramal Rəhimov <jhoaluman@gmail.com>\n"
-"Language-Team: Azerbaijani <contact@azelinux.com>\n"
+"POT-Creation-Date: 2026-12-01 18:50+0000\n"
+"PO-Revision-Date: 2026-12-26 05:20+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
 "Language: az\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.10\n"
 
-#: data/org.gnome.Snapshot.desktop.in.in:2
-#: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:7
-#: data/resources/ui/window.ui:4 data/resources/ui/window.ui:11 src/main.rs:26
+#: data/org.gnome.Snapshot.desktop.in.in:2 data/resources/org.gnome.Snapshot.metainfo.xml.in.in:7 data/resources/ui/window.ui:4 data/resources/ui/window.ui:11 src/main.rs:26
 msgid "Camera"
 msgstr "Kamera"
 
-#: data/org.gnome.Snapshot.desktop.in.in:3
-#: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:8
+#: data/org.gnome.Snapshot.desktop.in.in:3 data/resources/org.gnome.Snapshot.metainfo.xml.in.in:8
 msgid "Take pictures and videos"
 msgstr "Şəkil və video çəkin"
 
@@ -34,13 +30,11 @@ msgstr "Şəkil və video çəkin"
 msgid "picture;photos;camera;webcam;snapshot;"
 msgstr "picture;photos;camera;webcam;snapshot;şəkil;foto;kamera;vebkamera;"
 
-#: data/org.gnome.Snapshot.gschema.xml.in:14
-#: data/org.gnome.Snapshot.gschema.xml.in:15
+#: data/org.gnome.Snapshot.gschema.xml.in:14 data/org.gnome.Snapshot.gschema.xml.in:15
 msgid "Default window width"
 msgstr "Standart pəncərə eni"
 
-#: data/org.gnome.Snapshot.gschema.xml.in:19
-#: data/org.gnome.Snapshot.gschema.xml.in:20
+#: data/org.gnome.Snapshot.gschema.xml.in:19 data/org.gnome.Snapshot.gschema.xml.in:20
 msgid "Default window height"
 msgstr "Standart pəncərə hündürlüyü"
 
@@ -62,8 +56,7 @@ msgstr "Kompozisiya xətlərini göstər"
 
 #: data/org.gnome.Snapshot.gschema.xml.in:35
 msgid "Whether to show composition guidelines when using the camera"
-msgstr ""
-"Kameradan istifadə edərkən kompozisiya xətlərinin göstərilib-göstərilməməsi"
+msgstr "Kameradan istifadə edərkən kompozisiya xətlərinin göstərilib-göstərilməməsi"
 
 #: data/org.gnome.Snapshot.gschema.xml.in:39
 msgid "Enable audio recording"
@@ -115,8 +108,7 @@ msgstr "Sonuncu istifadə edilmiş kameranı göstərən ID"
 
 #: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:10
 msgid "Take pictures and videos on your computer, tablet, or phone."
-msgstr ""
-"Kompüterinizdə, planşetinizdə və ya telefonunuzda şəkil və video çəkin."
+msgstr "Kompüterinizdə, planşetinizdə və ya telefonunuzda şəkil və video çəkin."
 
 #: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:17
 msgid "Camera's main interface"
@@ -127,13 +119,11 @@ msgid "Camera's gallery viewer"
 msgstr "Kameranın qalereya baxıcısı"
 
 #. developer_name tag deprecated with Appstream 1.0
-#: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:264
-#: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:266
+#: data/resources/org.gnome.Snapshot.metainfo.xml.in.in:264 data/resources/org.gnome.Snapshot.metainfo.xml.in.in:266
 msgid "The GNOME Project"
 msgstr "GNOME Layihəsi"
 
-#: data/resources/ui/camera.ui:72 data/resources/ui/camera.ui:136
-#: data/resources/ui/camera.ui:542
+#: data/resources/ui/camera.ui:72 data/resources/ui/camera.ui:136 data/resources/ui/camera.ui:542
 msgid "Main Menu"
 msgstr "Əsas menyu"
 
@@ -143,7 +133,7 @@ msgstr "Kamera tapılmadı"
 
 #: data/resources/ui/camera.ui:82
 msgid "Connect a camera device"
-msgstr "Kamera qurğusu qoşun"
+msgstr "Kamera cihazı qoşun"
 
 #: data/resources/ui/camera.ui:124 data/resources/ui/camera.ui:564
 msgid "Countdown"
@@ -191,7 +181,7 @@ msgstr "10 san"
 
 #: data/resources/ui/camera.ui:590
 msgid "_Preferences"
-msgstr "_Tənzimləmələr"
+msgstr "_Seçimlər"
 
 #: data/resources/ui/camera.ui:594
 msgid "_Keyboard Shortcuts"
@@ -206,8 +196,7 @@ msgid "Open Gallery"
 msgstr "Qalereyanı aç"
 
 #. Set a fallback tooltip
-#: data/resources/ui/camera_controls.ui:25 src/widgets/shutter_button.rs:71
-#: src/widgets/shutter_button.rs:120
+#: data/resources/ui/camera_controls.ui:25 src/widgets/shutter_button.rs:71 src/widgets/shutter_button.rs:120
 msgid "Take Picture"
 msgstr "Şəkil çək"
 
@@ -236,8 +225,7 @@ msgstr "Əvvəlki şəkil"
 msgid "Open in Image Viewer"
 msgstr "Şəkil baxıcısında aç"
 
-#: data/resources/ui/preferences_window.ui:7
-#: data/resources/ui/preferences_window.ui:11
+#: data/resources/ui/preferences_window.ui:7 data/resources/ui/preferences_window.ui:11
 msgid "General"
 msgstr "Ümumi"
 
@@ -262,12 +250,8 @@ msgid "Experimental"
 msgstr "Eksperimental"
 
 #: data/resources/ui/preferences_window.ui:43
-msgid ""
-"Some graphic drivers may cause the system to be unstable or crash. In these "
-"cases, reboot the system and disable the option."
-msgstr ""
-"Bəzi qrafik drayverlər sistemin qeyri-sabit işləməsinə və ya çökməsinə səbəb "
-"ola bilər. Belə hallarda sistemi yenidən başladın və bu seçimi deaktiv edin."
+msgid "Some graphic drivers may cause the system to be unstable or crash. In these cases, reboot the system and disable the option."
+msgstr "Bəzi qrafik drayverlər sistemin qeyri-sabit işləməsinə və ya çökməsinə səbəb ola bilər. Belə hallarda sistemi yenidən başladın və bu seçimi deaktiv edin."
 
 #: data/resources/ui/preferences_window.ui:46
 msgid "_Hardware Video Encoding"
@@ -283,7 +267,7 @@ msgstr "Məzmun"
 
 #: data/resources/ui/qr_bottom_sheet.ui:22
 msgid "Copy to Clipboard"
-msgstr "Mübadilə buferinə köçür"
+msgstr "Mübadilə buferinə kopyala"
 
 #: data/resources/ui/qr_bottom_sheet.ui:34
 msgid "Open Link"
@@ -381,14 +365,12 @@ msgstr "JPEG"
 #. TRANSLATORS Do NOT translate {date}. This will appear as, e.g. "Photo
 #. from 2023-05-21 11-05-59.12345" and it will be used as a file name.
 #: src/utils.rs:22
-#, rust-format
 msgid "Photo from {date}"
 msgstr "{date} tarixli foto"
 
 #. TRANSLATORS Do NOT translate {number}. This will appear as, e.g.
 #. "Photo 12345" and it will be used as a file name.
 #: src/utils.rs:28
-#, rust-format
 msgid "Photo {number}"
 msgstr "Foto {number}"
 
@@ -396,24 +378,22 @@ msgstr "Foto {number}"
 #. "Recording from 2023-05-21 11-05-59.12345" and it will be used as a
 #. file name.
 #: src/utils.rs:42
-#, rust-format
 msgid "Recording from {date}"
 msgstr "{date} tarixli yazı"
 
 #. TRANSLATORS Do NOT translate {number}. This will appear as, e.g.
 #. "Recording 12345" and it will be used as a file name.
 #: src/utils.rs:48
-#, rust-format
 msgid "Recording {number}"
 msgstr "Yazı {number}"
 
 #: src/utils.rs:139
 msgid "_Copy Picture"
-msgstr "Şəkli _köçür"
+msgstr "Şəkli _kopyala"
 
 #: src/utils.rs:141
 msgid "_Copy Video"
-msgstr "Videonu _köçür"
+msgstr "Videonu _kopyala"
 
 #: src/utils.rs:143
 msgid "_Delete"
@@ -423,9 +403,9 @@ msgstr "_Sil"
 msgid "Could not play camera stream"
 msgstr "Kamera axınını oxutmaq mümkün olmadı"
 
-#: src/widgets/gallery.rs:420 src/widgets/qr_bottom_sheet.rs:104
+#: src/widgets/gallery.rs:420 src/widgets/qr_bottom_sheet.rs:107
 msgid "Copied to clipboard"
-msgstr "Mübadilə buferinə köçürüldü"
+msgstr "Mübadilə buferinə kopyalandı"
 
 #: src/widgets/gallery.rs:461
 msgid "Picture deleted"
